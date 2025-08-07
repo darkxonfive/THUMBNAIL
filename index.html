@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>YouTube Original Thumbnail Downloader</title>
+<style>
+body { background:#000; color:#fff; text-align:center; font-family:Arial; }
+input { width:80%; padding:10px; font-size:16px; border-radius:5px; border:none; }
+button { padding:10px 20px; margin-top:10px; background:red; color:#fff; border:none; border-radius:5px; cursor:pointer; }
+img { margin-top:20px; max-width:90%; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<h2>🎯 YouTube Original Thumbnail Downloader</h2>
+<input type="text" id="url" placeholder="Paste YouTube link here">
+<br>
+<button onclick="getThumb()">Get Original Thumbnail</button>
+
+<div id="result"></div>
+
+<script>
+function getThumb(){
+    let link = document.getElementById("url").value.trim();
+    let id = "";
+
+    if(link.includes("v=")) id = link.split("v=")[1].split("&")[0];
+    else if(link.includes("youtu.be/")) id = link.split("youtu.be/")[1].split("?")[0];
+
+    if(id){
+        let imgUrl = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+        document.getElementById("result").innerHTML = `
+            <img src="${imgUrl}" alt="Thumbnail">
+            <br>
+            <button onclick="downloadImage('${imgUrl}')">⬇ Download Original Quality</button>
+        `;
+    } else {
+        alert("❌ Invalid YouTube URL");
+    }
+}
+
+async function downloadImage(url){
+    const res = await fetch(url);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "thumbnail.jpg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+</script>
+
+</body>
+</html>
